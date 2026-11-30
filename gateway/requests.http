@@ -1,0 +1,42 @@
+@gateway = http://localhost:5080
+@recipient = 0x0000000000000000000000000000000000000001
+
+### Health
+GET {{gateway}}/health
+
+### OpenAPI document
+GET {{gateway}}/openapi/v1.json
+
+### Supported tokens
+GET {{gateway}}/api/v1/tokens
+
+### Hot wallet address (fund it with Sepolia ETH for gas, and with the tokens you want to send)
+GET {{gateway}}/api/v1/hot-wallet
+
+### Balance
+GET {{gateway}}/api/v1/balances/EURC/{{recipient}}
+
+### Transfer: send it twice with the same key -> 202, then 200 (replayed). Change the amount -> 409.
+# @name transfer
+POST {{gateway}}/api/v1/transfers
+Content-Type: application/json
+Idempotency-Key: demo-0001
+
+{
+  "symbol": "EURC",
+  "to": "{{recipient}}",
+  "amount": 1.25
+}
+
+### Transfer status: Pending -> Included -> Finalized (about 13 minutes on Sepolia)
+GET {{gateway}}/api/v1/transfers/{{transfer.response.body.$.txHash}}
+
+### Validation error: bad address, zero amount, missing Idempotency-Key -> 400 with every error listed
+POST {{gateway}}/api/v1/transfers
+Content-Type: application/json
+
+{
+  "symbol": "EURC",
+  "to": "0x123",
+  "amount": 0
+}

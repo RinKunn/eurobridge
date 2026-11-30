@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path="CodeCoverage.runsettings" />
+    <File Path="Directory.Build.props" />
+    <File Path="Dockerfile" />
+    <File Path="NuGet.config" />
+    <File Path="README.md" />
+    <File Path="requests.http" />
+    <File Path="../.gitignore" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <File Path="Tests/Directory.Build.props" />
+    <Project Path="Tests/EuroBridge.Gateway.Api.Tests/EuroBridge.Gateway.Api.Tests.csproj" />
+    <Project Path="Tests/EuroBridge.Gateway.Contract.Tests/EuroBridge.Gateway.Contract.Tests.csproj" />
+    <Project Path="Tests/EuroBridge.Gateway.Models.Tests/EuroBridge.Gateway.Models.Tests.csproj" />
+    <Project Path="Tests/EuroBridge.Gateway.Service.Tests/EuroBridge.Gateway.Service.Tests.csproj" />
+    <Project Path="Tests/EuroBridge.Gateway.TestDataGenerator/EuroBridge.Gateway.TestDataGenerator.csproj" />
+  </Folder>
+  <Project Path="EuroBridge.Gateway.Api/EuroBridge.Gateway.Api.csproj" />
+  <Project Path="EuroBridge.Gateway.Contract/EuroBridge.Gateway.Contract.csproj" />
+  <Project Path="EuroBridge.Gateway.Interfaces/EuroBridge.Gateway.Interfaces.csproj" />
+  <Project Path="EuroBridge.Gateway.Models/EuroBridge.Gateway.Models.csproj" />
+  <Project Path="EuroBridge.Gateway.Repository/EuroBridge.Gateway.Repository.csproj" />
+  <Project Path="EuroBridge.Gateway.Service/EuroBridge.Gateway.Service.csproj" />
+</Solution>

@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.idea/
+**/*.user
+Tests/
+.dockerignore
+Dockerfile
+README.md
+requests.http

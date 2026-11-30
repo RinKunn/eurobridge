@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EuroBridge.Gateway.Models\EuroBridge.Gateway.Models.csproj" />
+    <ProjectReference Include="..\EuroBridge.Gateway.Contract\EuroBridge.Gateway.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

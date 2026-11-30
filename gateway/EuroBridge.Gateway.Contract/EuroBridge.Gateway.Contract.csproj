@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsPackable>true</IsPackable>
+    <PackageId>EuroBridge.Gateway.Contract</PackageId>
+    <Description>Request and result types of the EuroBridge Gateway API.</Description>
+  </PropertyGroup>
+
+</Project>
