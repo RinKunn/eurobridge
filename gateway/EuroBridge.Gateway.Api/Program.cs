@@ -8,7 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services
     .AddApplicationServices()
     .AddExternalDependencies(builder.Configuration)
-    .AddGatewayRepositories();
+    .AddOutboxDispatcher(builder.Configuration)
+    .AddGatewayRepositories(builder.Configuration);
 
 builder.Services
     .AddControllers()

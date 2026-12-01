@@ -1,11 +1,13 @@
 using EuroBridge.Gateway.Interfaces.Balances;
 using EuroBridge.Gateway.Interfaces.Externals.Ethereum;
+using EuroBridge.Gateway.Interfaces.Outbox;
 using EuroBridge.Gateway.Interfaces.Tokens;
 using EuroBridge.Gateway.Interfaces.Transfers;
 using EuroBridge.Gateway.Interfaces.Wallets;
 using EuroBridge.Gateway.Models.Chain;
 using EuroBridge.Gateway.Service.Balances;
 using EuroBridge.Gateway.Service.Externals.Ethereum;
+using EuroBridge.Gateway.Service.Outbox;
 using EuroBridge.Gateway.Service.Tokens;
 using EuroBridge.Gateway.Service.Transfers;
 using EuroBridge.Gateway.Service.Wallets;
@@ -42,6 +44,20 @@ public static class StartupExtensions
         // Singleton: the Web3 instance holds the account and its in-memory nonce counter, which must be shared.
         services.AddSingleton<IWeb3>(CreateWeb3);
         services.AddSingleton<IEthereumProxy, EthereumProxy>();
+        return services;
+    }
+
+    public static IServiceCollection AddOutboxDispatcher(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<OutboxOptions>()
+            .Bind(configuration.GetSection(OutboxOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<IOutboxPublisher, LoggingOutboxPublisher>();
+        services.AddScoped<OutboxDispatcher>();
+        services.AddHostedService<OutboxDispatchWorker>();
         return services;
     }
 

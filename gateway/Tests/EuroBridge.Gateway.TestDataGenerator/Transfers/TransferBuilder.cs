@@ -46,6 +46,7 @@ public sealed class TransferBuilder
 
     public Transfer Build()
     {
+        var createdAt = new DateTimeOffset(2026, 11, 30, 12, 0, 0, TimeSpan.Zero);
         var transfer = new Transfer(
             Guid.NewGuid(),
             _idempotencyKey,
@@ -53,10 +54,10 @@ public sealed class TransferBuilder
             new EthereumAddress(HotWallet),
             new EthereumAddress(_to),
             _amount,
-            new DateTimeOffset(2026, 11, 30, 12, 0, 0, TimeSpan.Zero));
+            createdAt);
         if (_txHash is not null)
         {
-            transfer.MarkSubmitted(_txHash);
+            transfer.MarkSubmitted(_txHash, createdAt.AddSeconds(1));
         }
 
         return transfer;

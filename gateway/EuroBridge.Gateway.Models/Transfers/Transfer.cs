@@ -3,7 +3,7 @@ using EuroBridge.Gateway.Models.Common;
 
 namespace EuroBridge.Gateway.Models.Transfers;
 
-public class Transfer : Entity
+public class Transfer : AggregateRoot
 {
     public Transfer(
         Guid id,
@@ -49,7 +49,7 @@ public class Transfer : Entity
 
     public bool IsSubmitted => TxHash is not null;
 
-    public void MarkSubmitted(string txHash)
+    public void MarkSubmitted(string txHash, DateTimeOffset submittedAt)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(txHash);
         if (IsSubmitted)
@@ -58,6 +58,7 @@ public class Transfer : Entity
         }
 
         TxHash = txHash;
+        AddDomainEvent(new TransferSubmittedDomainEvent(Id, IdempotencyKey, TokenSymbol, From, To, Amount, txHash, submittedAt));
     }
 
     public bool HasSamePayload(string tokenSymbol, EthereumAddress to, decimal amount) =>

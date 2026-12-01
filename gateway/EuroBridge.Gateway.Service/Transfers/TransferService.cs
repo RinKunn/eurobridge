@@ -113,7 +113,7 @@ internal sealed class TransferService(
             throw;
         }
 
-        transfer.MarkSubmitted(txHash);
+        transfer.MarkSubmitted(txHash, timeProvider.GetUtcNow());
         await transferRepository.UpdateAsync(transfer, cancellationToken);
         logger.LogInformation(
             "Broadcast transfer {TransferId} of {Amount} {Symbol} to {To} as {TxHash}",
